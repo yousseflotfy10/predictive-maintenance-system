@@ -1,0 +1,14 @@
+project:
+  name: Predictive Maintenance System
+  random_state: 42
+
+data:
+  raw_path: data/raw/ai4i2020.csv
+  processed_path: data/processed/
+
+model:
+  target: Machine failure
+  test_size: 0.2
+
+training:
+  cv_folds: 5
