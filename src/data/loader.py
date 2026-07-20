@@ -13,5 +13,3 @@ class DataLoader:
 if __name__ == "__main__":
     loader = DataLoader("data/raw/ai4i2020.csv")
     df = loader.load()
-
-    print(df.head())

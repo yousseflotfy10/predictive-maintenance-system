@@ -1,28 +1,47 @@
-from data.loader import DataLoader
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from src.data.loader import DataLoader
+from src.data.preprocessing import DataPreprocessor
+from src.data.save_processed import save_processed_data
+from src.utils.config import Config
 
 
 def main():
-    loader = DataLoader("data/raw/ai4i2020.csv")
+    config = Config()
+
+    loader = DataLoader(
+        config.get("data", "raw_path")
+    )
 
     df = loader.load()
 
-    print(df.head())
+    preprocessor = DataPreprocessor(
+        test_size=config.get("model", "test_size"),
+        random_state=config.get("project", "random_state"),
+    )
 
-    print()
+    X_train, X_test, y_train, y_test = preprocessor.preprocess(df)
 
-    print(df.shape)
+    preprocessor.save_pipeline(
+        "models/preprocessing_pipeline.pkl"
+    )
 
-    print()
+    save_processed_data(
+        X_train,
+        X_test,
+        y_train,
+        y_test,
+        config.get("data", "processed_path"),
+    )
 
-    print(df.columns)
+    print("Training samples :", X_train.shape)
+    print("Testing samples  :", X_test.shape)
 
-    print()
-
-    print(df.isnull().sum())
-
-    print()
-
-    print(df["Machine failure"].value_counts())
 
 if __name__ == "__main__":
     main()
