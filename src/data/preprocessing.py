@@ -7,7 +7,7 @@ from sklearn.compose import ColumnTransformer
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
-
+from src.data.feature_engineering import FeatureEngineer
 
 class DataPreprocessor:
     def __init__(
@@ -36,6 +36,14 @@ class DataPreprocessor:
             "Rotational speed [rpm]",
             "Torque [Nm]",
             "Tool wear [min]",
+            "Temperature Difference",
+            "Power Index",
+            "Temperature Ratio",
+            "Wear per Torque",
+            "Stress Index",
+            "RPM per Torque",
+            "Wear Rate",
+            "Energy Index",
         ]
 
         self.categorical_features = [
@@ -77,7 +85,8 @@ class DataPreprocessor:
 
         self.pipeline = Pipeline(
             [
-                ("preprocessor", preprocessor),
+                ("feature_engineering", FeatureEngineer()),
+                ("preprocessing", preprocessor),
             ]
         )
 
